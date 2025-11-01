@@ -1,0 +1,44 @@
+
+/* Global app-level theme tweaks for a more "magical" / Harry-Potter game vibe */
+:root{
+	--hp-bg-1: #030617;
+	--hp-bg-2: #071026;
+	--hp-ink: #efe7d1;
+}
+
+html,body,#root{
+	height:100%;
+}
+
+body{
+	margin:0;
+	padding:0;
+	background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 6%), linear-gradient(180deg,var(--hp-bg-1) 0%, var(--hp-bg-2) 60%);
+	color:var(--hp-ink);
+	font-family: 'Patrick Hand', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	overflow-x:hidden;
+}
+
+/* small, sweet wand cursor implemented as inline SVG data URI so no external files are required */
+body, a, button {
+	cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g fill='none' stroke='%23d4af37' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M2 22l20-20' /><path d='M17 3l1.5 3L21 8l-3.5.5L17 12l-1.5-3L12 8l3.5-1L17 3z' /></g></svg>") 6 18, auto;
+}
+
+/* full-screen subtle particle layer for magical dust - uses CSS gradients to avoid external assets */
+.hp-particles{
+	position:fixed;inset:0;pointer-events:none;z-index:5;mix-blend-mode:screen;opacity:0.7;
+	background-image:
+		radial-gradient(circle at 12% 10%, rgba(212,175,55,0.06) 0 2px, transparent 3px),
+		radial-gradient(circle at 80% 30%, rgba(255,255,255,0.03) 0 2px, transparent 3px),
+		radial-gradient(circle at 40% 78%, rgba(212,175,55,0.04) 0 1.6px, transparent 2px);
+	background-size: 220px 220px, 360px 360px, 140px 140px;
+	animation: drift 24s linear infinite;
+}
+
+@keyframes drift{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-40px) translateX(20px)}100%{transform:translateY(0) translateX(0)}}
+
+/* small helper to slightly lift game-like interactive elements */
+.hp-highlight{transition:transform 200ms ease, box-shadow 200ms ease}
+.hp-highlight:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,0.5)}

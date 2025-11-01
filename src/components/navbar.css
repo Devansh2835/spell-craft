@@ -1,0 +1,107 @@
+/* Harry Potter–inspired navbar styles */
+:root{
+        --hp-deep: #0b0712; /* very dark */
+        --hp-maroon: #5b0f0f;
+        --hp-accent: #7b2b2b;
+        --hp-gold: #d4af37;
+        --hp-glow: rgba(212,175,55,0.12);
+    }
+
+    .navbar{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:1rem;
+        padding:0.6rem 1rem;
+        background: linear-gradient(180deg, var(--hp-maroon) 0%, #12060b 100%);
+        color:var(--hp-gold);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.55);
+        border-bottom: 3px solid rgba(0,0,0,0.45);
+        font-family: 'Cinzel', serif;
+        position:relative;
+        z-index:50;
+    }
+
+    .navbar .brand{
+        display:flex;
+        align-items:center;
+        gap:0.7rem;
+        color:var(--hp-gold);
+        text-decoration:none;
+        font-weight:700;
+        font-size:1.05rem;
+    }
+
+    .navbar .crest{
+        width:36px;
+        height:36px;
+        border-radius:50%;
+        display:inline-grid;
+        place-items:center;
+        color:#fff;
+        font-weight:700;
+        background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 35%), linear-gradient(135deg, var(--hp-accent), #3b1515);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.45), inset 0 -3px 0 rgba(0,0,0,0.25);
+        border:2px solid rgba(212,175,55,0.12);
+        font-family: 'Patrick Hand', cursive;
+    }
+
+    .navbar nav{display:flex;align-items:center;gap:0.25rem}
+
+    .navbar ul{
+        display:flex;
+        gap:6px;
+        margin:0;
+        padding:0;
+        list-style:none;
+        align-items:center;
+    }
+
+    .navbar li{display:inline-block}
+
+    .navbar a{
+        display:inline-block;
+        padding:10px 14px;
+        color:var(--hp-gold);
+        text-decoration:none;
+        border-radius:8px;
+        font-weight:600;
+        transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease, color 160ms;
+    }
+
+    .navbar a:hover{
+        transform: translateY(-3px);
+        background: linear-gradient(90deg, rgba(212,175,55,0.06), rgba(255,255,255,0.02));
+        box-shadow: 0 10px 30px rgba(123,43,43,0.14);
+        color:#fff;
+    }
+
+    .navbar a.cta{
+        background: linear-gradient(180deg, #b26e26, #8a5016);
+        color:#0c0c0c;
+        padding:8px 12px;
+        border-radius:12px;
+        box-shadow: 0 10px 30px rgba(138,90,22,0.22);
+    }
+
+    /* small mobile adjustments - hide full menu if screen too small (app JS can toggle) */
+    @media (max-width:720px){
+        .navbar{padding:0.5rem 0.75rem}
+        .navbar ul{display:none}
+        .navbar .menu-toggle{display:inline-flex;align-items:center;gap:0.6rem;padding:8px 10px;border-radius:8px;background:transparent;color:var(--hp-gold)}
+    }
+
+    /* subtle decorative sparkles on navbar */
+    .navbar::before{
+        content:'✦';
+        position:absolute;
+        right:8%;
+        top:52%;
+        color: rgba(212,175,55,0.08);
+        font-size:18px;
+        transform:translateY(-50%);
+        pointer-events:none;
+    }
+
+/* accessible focus */
+.navbar a:focus{outline:2px dashed rgba(212,175,55,0.22);outline-offset:3px}

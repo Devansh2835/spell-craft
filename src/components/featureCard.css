@@ -2,12 +2,14 @@
     background: linear-gradient(180deg, rgba(11,7,18,0.9) 0%, rgba(18,9,14,0.86) 100%);
     backdrop-filter: blur(10px);
     border-radius: 14px;
-    padding: 2rem;
-    margin: 1rem;
-    transition: all 0.3s ease;
+    padding: 1.5rem;
+    transition: all 0.4s ease;
     border: 2px solid rgba(212,175,55,0.12);
-    box-shadow: 0 28px 80px rgba(2,4,12,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
-    width: 300px;
+    box-shadow: 
+        0 28px 80px rgba(2,4,12,0.7),
+        inset 0 1px 0 rgba(255,255,255,0.02);
+    min-width: 280px;
+    max-width: 300px;
     position: relative;
     overflow: hidden;
 }
@@ -15,18 +17,42 @@
 .feature-card::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.3), transparent);
+    inset: 0;
+    border-radius: 14px;
+    padding: 2px;
+    background: linear-gradient(45deg, #d4af37, #8a371a, #6b1b1b, #2e0b0b);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.4s ease;
+}
+
+.feature-card::after {
+    content: '✦';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: var(--hp-gold);
+    font-size: 1.2rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
 }
 
 .feature-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px) scale(1.02);
     border-color: rgba(212,175,55,0.3);
+}
+
+.feature-card:hover::before {
+    opacity: 0.3;
+}
+
+.feature-card:hover::after {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .feature-card:hover::before {
@@ -38,6 +64,12 @@
     margin-bottom: 1.5rem;
     color: var(--hp-gold, #d4af37);
     text-shadow: 0 0 15px rgba(212,175,55,0.5);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1);
 }
 
 .feature-title {
